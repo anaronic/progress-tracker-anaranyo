@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Tasks{% endblock %}
+
+{% block content %}
+
+<h2 class="fw-bold mb-4">All Tasks</h2>
+
+{% if not allProg %}
+<p class="text-muted">No tasks added yet.</p>
+{% else %}
+<table class="table table-striped shadow-sm">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Created</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for prog in allProg %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ prog.name }}</td>
+            <td>{{ prog.description }}</td>
+            <td>{{ prog.date_created.strftime('%d %b %Y') }}</td>
+            <td class="d-flex gap-2">
+
+                <!-- EDIT -->
+                <a href="{{ url_for('edit_task', id=prog.id) }}" class="btn btn-sm btn-outline-primary">
+                    Edit
+                </a>
+
+                <!-- DELETE -->
+                <form method="POST" action="{{ url_for('delete_task', id=prog.id) }}"
+                    onsubmit="return confirm('Delete this task?');">
+                    <button class="btn btn-sm btn-outline-danger">
+                        Delete
+                    </button>
+                </form>
+
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+{% endif %}
+
+{% endblock %}

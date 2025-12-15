@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+env/
+venv/
+.venv/
+
+# Instance / runtime
+instance/*.db
+
+# OS
+.DS_Store
+Thumbs.db

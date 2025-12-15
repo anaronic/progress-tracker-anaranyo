@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<h2 class="fw-bold mb-2">Preparation Dashboard</h2>
+<p class="text-muted mb-4">Overview of your internship prep.</p>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h6 class="text-muted">Total Entries</h6>
+                <h3 class="fw-bold">{{ total_entries }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h6 class="text-muted">Added Today</h6>
+                <h3 class="fw-bold">{{ today_entries }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h6 class="text-muted">Last Activity</h6>
+                <h3 class="fw-bold">
+                    {% if allProg %}
+                        {{ allProg[0].date_created.strftime('%H:%M') }}
+                    {% else %}
+                        —
+                    {% endif %}
+                </h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">Recent Progress</h5>
+
+                {% if not allProg %}
+                    <p class="text-muted">No entries yet.</p>
+                {% else %}
+                    <ul class="list-group">
+                        {% for prog in allProg %}
+                        <li class="list-group-item">
+                            <div class="fw-bold">{{ prog.name }}</div>
+                            <div class="text-muted small">{{ prog.description }}</div>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">Add New Task</h5>
+
+                <form method="POST" action="{{ url_for('add_task') }}">
+                    <div class="mb-3">
+                        <label class="form-label">Task Name</label>
+                        <input type="text" class="form-control" name="task" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+                        <select class="form-select" name="category">
+                            <option>DSA</option>
+                            <option>Development</option>
+                            <option>System Design</option>
+                            <option>Revision</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-primary w-100">Add Task</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

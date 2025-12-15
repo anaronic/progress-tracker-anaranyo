@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Stats{% endblock %}
+
+{% block content %}
+
+<h2 class="fw-bold mb-4">Preparation Stats</h2>
+
+<ul class="list-group shadow-sm">
+    <li class="list-group-item d-flex justify-content-between">
+        <span>Total Progress Entries</span>
+        <strong>{{ total_entries }}</strong>
+    </li>
+
+    <li class="list-group-item d-flex justify-content-between">
+        <span>Entries Added Today</span>
+        <strong>{{ today_entries }}</strong>
+    </li>
+
+    <li class="list-group-item d-flex justify-content-between">
+        <span>Unique Categories</span>
+        <strong>{{ unique_categories }}</strong>
+    </li>
+</ul>
+
+{% endblock %}
